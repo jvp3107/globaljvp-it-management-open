@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Server Stack with LED indicators and telemetry line -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M30,28h48c2.2,0 4,1.8 4,4v12c0,2.2 -1.8,4 -4,4H30c-2.2,0 -4,-1.8 -4,-4V32C26,29.8 27.8,28 30,28z" />
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M30,48h48c2.2,0 4,1.8 4,4v12c0,2.2 -1.8,4 -4,4H30c-2.2,0 -4,-1.8 -4,-4V52C26,49.8 27.8,48 30,48z" />
+    <path
+        android:fillColor="#0369A1"
+        android:pathData="M30,68h48c2.2,0 4,1.8 4,4v12c0,2.2 -1.8,4 -4,4H30c-2.2,0 -4,-1.8 -4,-4V72C26,69.8 27.8,68 30,68z" />
+
+    <!-- Green & Cyan LEDs on servers -->
+    <!-- Server 1 LEDs -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M33,38a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M40,38a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,37h22v2H52z" />
+
+    <!-- Server 2 LEDs -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M33,58a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M40,58a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,57h22v2H52z" />
+
+    <!-- Server 3 LEDs -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M33,78a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M40,78a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,77h22v2H52z" />
+</vector>

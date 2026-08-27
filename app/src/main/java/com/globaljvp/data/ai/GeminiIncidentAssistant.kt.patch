@@ -1,0 +1,48 @@
+--- app/src/main/java/com/example/data/ai/GeminiIncidentAssistant.kt
++++ app/src/main/java/com/example/data/ai/GeminiIncidentAssistant.kt
+@@ -107,4 +107,35 @@
+             return Result.failure(e)
+         }
+     }
++
++    suspend fun summarizeChatHistory(chatHistory: String): Result<String> {
++        return withContext(Dispatchers.IO) {
++            try {
++                val apiKey = BuildConfig.GEMINI_API_KEY
++                if (apiKey.isEmpty() || apiKey == "YOUR_GEMINI_API_KEY") {
++                    return@withContext Result.failure(Exception("Gemini API Key missing or invalid."))
++                }
++
++                val prompt = "Please provide a concise summary of the following incident chat history. Focus on the main issues discussed, actions taken, and the current status. Keep it brief and professional.\\n\\nChat History:\\n$chatHistory"
++
++                val jsonBody = JSONObject().apply {
++                    put("contents", JSONArray().apply {
++                        put(JSONObject().apply {
++                            put("role", "user")
++                            put("parts", JSONArray().apply {
++                                put(JSONObject().apply { put("text", prompt) })
++                            })
++                        })
++                    })
++                }.toString()
++
++                val request = Request.Builder()
++                    .url("$BASE_URL?key=$apiKey")
++                    .post(jsonBody.toRequestBody("application/json".toMediaType()))
++                    .build()
++
++                val response = okHttpClient.newCall(request).execute()
++                if (!response.isSuccessful) return@withContext Result.failure(Exception("HTTP \${response.code}"))
++                val body = response.body?.string() ?: return@withContext Result.failure(Exception("Empty response body"))
++                val json = JSONObject(body)
++                val candidates = json.optJSONArray("candidates") ?: return@withContext Result.failure(Exception("No candidates in response"))
++                val content = candidates.optJSONObject(0)?.optJSONObject("content")
++                val text = content?.optJSONArray("parts")?.optJSONObject(0)?.optString("text")
++                    ?: return@withContext Result.failure(Exception("Could not parse text"))
++                Result.success(text)
++            } catch (e: Exception) {
++                Result.failure(e)
++            }
++        }
++    }
+ }
